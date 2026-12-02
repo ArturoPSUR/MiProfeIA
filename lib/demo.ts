@@ -1,0 +1,63 @@
+import type { Ejercicio } from "./types";
+
+export const ejercicios: Ejercicio[] = [
+  {
+    id: "e1",
+    asignaturaId: "matematicas",
+    enunciado: "¿Cuál es la derivada de f(x) = 3x² + 2x - 5?",
+    opciones: ["6x + 2", "3x + 2", "6x - 5", "x² + 2"],
+    respuestaCorrecta: 0,
+    explicacion: "Se aplica la regla de potencia: d/dx(3x²)=6x, d/dx(2x)=2, d/dx(-5)=0.",
+    dificultad: "Fácil",
+  },
+  {
+    id: "e2",
+    asignaturaId: "matematicas",
+    enunciado: "Si A es una matriz 2x3 y B es 3x2, ¿qué dimensión tiene A·B?",
+    opciones: ["3x3", "2x2", "2x3", "No se puede multiplicar"],
+    respuestaCorrecta: 1,
+    explicacion: "El producto de una matriz m×n por n×p da como resultado una matriz m×p.",
+    dificultad: "Media",
+  },
+  {
+    id: "e3",
+    asignaturaId: "lengua",
+    enunciado: "¿Qué figura retórica consiste en la exageración de una cualidad?",
+    opciones: ["Metáfora", "Hipérbole", "Anáfora", "Sinestesia"],
+    respuestaCorrecta: 1,
+    explicacion: "La hipérbole exagera de forma intencionada para enfatizar una idea o sentimiento.",
+    dificultad: "Fácil",
+  },
+  {
+    id: "e4",
+    asignaturaId: "historia",
+    enunciado: "¿En qué año comenzó la Guerra Civil Española?",
+    opciones: ["1931", "1936", "1939", "1945"],
+    respuestaCorrecta: 1,
+    explicacion: "La Guerra Civil Española comenzó el 17 de julio de 1936 tras el golpe militar.",
+    dificultad: "Fácil",
+  },
+  {
+    id: "e5",
+    asignaturaId: "ingles",
+    enunciado: "Choose the correct sentence:",
+    opciones: [
+      "If I would have time, I would travel more.",
+      "If I had time, I would travel more.",
+      "If I have time, I would travel more.",
+      "If I had time, I will travel more.",
+    ],
+    respuestaCorrecta: 1,
+    explicacion: "Second conditional: If + past simple, would + infinitive.",
+    dificultad: "Media",
+  },
+  {
+    id: "e6",
+    asignaturaId: "fisica",
+    enunciado: "¿Qué unidad se utiliza para medir el campo eléctrico en el SI?",
+    opciones: ["Newton (N)", "Voltio (V)", "Newton por culombio (N/C)", "Julio (J)"],
+    respuestaCorrecta: 2,
+    explicacion: "El campo eléctrico se mide en N/C, equivalente también a V/m.",
+    dificultad: "Media",
+  },
+];

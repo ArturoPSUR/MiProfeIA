@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Archivos locales de desarrollo
+.playwright-mcp/
+opencode.json.backup
+opencode.json.bak
+Modelfile.qwen3-16k
+.wakatime-project
