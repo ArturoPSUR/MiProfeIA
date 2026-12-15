@@ -31,8 +31,11 @@ export type PlannerEventRow = {
   title: string;
   subject: string | null;
   subject_id: string | null;
+  topic: string;
+  scheduled_date: string; // YYYY-MM-DD
   starts_at: string;
   duration_minutes: number;
+  completed: boolean;
   created_at: string;
 };
 
@@ -85,8 +88,9 @@ export const getPlannerEvents = cache(async (): Promise<PlannerEventRow[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("planner_events")
-    .select("id, user_id, title, subject, subject_id, starts_at, duration_minutes, created_at")
+    .select("id, user_id, title, subject, subject_id, topic, scheduled_date, starts_at, duration_minutes, completed, created_at")
     .eq("user_id", user.id)
+    .order("scheduled_date", { ascending: true })
     .order("starts_at", { ascending: true });
   if (error) throw error;
   return (data ?? []) as PlannerEventRow[];
