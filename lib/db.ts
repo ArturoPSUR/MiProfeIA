@@ -94,11 +94,7 @@ export const getPlannerEvents = cache(async (): Promise<PlannerEventRow[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("planner_events")
-<<<<<<< HEAD
     .select("id, user_id, title, subject, subject_id, topic, scheduled_date, starts_at, duration_minutes, completed, created_at")
-=======
-    .select("id, user_id, title, subject, subject_id, starts_at, duration_minutes, completed, created_at")
->>>>>>> feat/mejora-asignaturas-progreso
     .eq("user_id", user.id)
     .order("scheduled_date", { ascending: true })
     .order("starts_at", { ascending: true });
