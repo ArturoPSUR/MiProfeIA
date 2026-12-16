@@ -1,6 +1,12 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/supabase/auth";
+import {
+  buildSubjectProgressSummaries,
+  type SubjectProgressSummary,
+} from "@/lib/subject-progress";
+
+export type { SubjectProgressSummary } from "@/lib/subject-progress";
 
 export type SubjectRow = {
   id: string;
@@ -88,7 +94,11 @@ export const getPlannerEvents = cache(async (): Promise<PlannerEventRow[]> => {
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("planner_events")
+<<<<<<< HEAD
     .select("id, user_id, title, subject, subject_id, topic, scheduled_date, starts_at, duration_minutes, completed, created_at")
+=======
+    .select("id, user_id, title, subject, subject_id, starts_at, duration_minutes, completed, created_at")
+>>>>>>> feat/mejora-asignaturas-progreso
     .eq("user_id", user.id)
     .order("scheduled_date", { ascending: true })
     .order("starts_at", { ascending: true });
@@ -119,3 +129,19 @@ export const getExerciseResults = cache(async (): Promise<ExerciseResultRow[]> =
   if (error) throw error;
   return (data ?? []) as ExerciseResultRow[];
 });
+
+/**
+ * Resumen real por subject_id, derivado de tareas y sesiones del usuario.
+ * Las tres lecturas ya filtran por `user_id` y usan el cliente del usuario,
+ * por lo que respetan RLS owner-only sin service role.
+ */
+export const getSubjectProgressSummaries = cache(
+  async (): Promise<Record<string, SubjectProgressSummary>> => {
+    const [subjects, tasks, events] = await Promise.all([
+      getSubjects(),
+      getTasks(),
+      getPlannerEvents(),
+    ]);
+    return buildSubjectProgressSummaries(subjects, tasks, events);
+  }
+);

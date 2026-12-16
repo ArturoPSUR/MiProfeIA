@@ -48,6 +48,7 @@ export async function createPlannerEvent(_prev: PlannerState, fd: FormData): Pro
 
   if (error) return { error: "No se ha podido crear la sesión." };
   revalidatePath("/planificador");
+  revalidatePath("/asignaturas");
   revalidatePath("/dashboard");
   return { success: "Sesión planificada." };
 }
@@ -69,5 +70,6 @@ export async function deletePlannerEvent(id: string) {
   const supabase = await createClient();
   await supabase.from("planner_events").delete().eq("id", id).eq("user_id", user.id);
   revalidatePath("/planificador");
+  revalidatePath("/asignaturas");
   revalidatePath("/dashboard");
 }
