@@ -30,6 +30,7 @@ export async function createTask(_prev: TaskState, fd: FormData): Promise<TaskSt
   });
   if (error) return { error: "No se ha podido crear la tarea." };
   revalidatePath("/tareas");
+  revalidatePath("/asignaturas");
   revalidatePath("/dashboard");
   revalidatePath("/progreso");
   return { success: "Tarea creada." };
@@ -40,6 +41,7 @@ export async function toggleTask(id: string, completed: boolean) {
   const supabase = await createClient();
   await supabase.from("tasks").update({ completed }).eq("id", id).eq("user_id", user.id);
   revalidatePath("/tareas");
+  revalidatePath("/asignaturas");
   revalidatePath("/dashboard");
   revalidatePath("/progreso");
 }
@@ -49,6 +51,7 @@ export async function deleteTask(id: string) {
   const supabase = await createClient();
   await supabase.from("tasks").delete().eq("id", id).eq("user_id", user.id);
   revalidatePath("/tareas");
+  revalidatePath("/asignaturas");
   revalidatePath("/dashboard");
   revalidatePath("/progreso");
 }
